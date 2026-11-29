@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Погрузка Trans-o-Flex — прототип</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#20262d;background:#eef1f3}*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;display:grid;place-items:center}main{width:min(100%,1280px);background:#fff;border:1px solid #dfe4e8;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #26313d18}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;flex-wrap:wrap}h1{font-size:clamp(19px,3vw,27px);margin:0}p{margin:5px 0 0;color:#5c6670}.stats{display:flex;gap:9px;align-items:center;font-weight:800;flex-wrap:wrap}.pill{padding:9px 13px;background:#fff3e4;color:#a75300;border-radius:11px}.pill.dark{background:#edf1f4;color:#3b4a57}canvas{display:block;width:100%;height:auto;touch-action:none;background:#dfe5e8}.bar{padding:13px 20px 17px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}#status{font-weight:700;color:#48545f;min-height:24px}button{border:0;border-radius:11px;background:#ef8500;color:white;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer}button:hover{background:#d97700}.hint{font-size:13px;color:#66717c}@media(max-width:620px){body{padding:8px}main{border-radius:14px}header{padding:12px}.bar{padding:11px 12px}button{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Погрузка фургона</h1><p>Андрей готовит машину к маршруту — помоги ему!</p></div>
+    <div class="stats"><span class="pill dark" id="count">Коробки: 0/10</span><span class="pill" id="score">Очки: 0</span><span class="pill dark" id="timer">Время: 40</span></div>
+  </header>
+  <canvas id="scene" width="1200" height="600" aria-label="Перетащи коробки из синего контейнера в фургон"></canvas>
+  <div class="bar"><div><div id="status">Перетаскивай коробки из синего контейнера в кузов. Андрей иногда загораживает вход!</div><div class="hint">Мышь или палец: зажми коробку и перетащи в кузов.</div></div><button id="start">Начать загрузку</button></div>
+</main>
+<script>
+(()=>{
+  const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),countEl=document.querySelector('#count'),scoreEl=document.querySelector('#score'),timerEl=document.querySelector('#timer'),statusEl=document.querySelector('#status'),startBtn=document.querySelector('#start');
+  const andrej=new Image();andrej.src='assets/courier-andrej.png';
+  const W=1200,H=600,boxes=[];let loaded=0,score=0,timeLeft=60,running=false,started=false,blocked=false,blockUntil=0,nextBlockAt=0,drag=null,anim=0,clock=0,startedAt=0;
+  const van={x:490,y:175,w:660,h:365},crate={x:90,y:365,w:292,h:168};
+  function round(x,y,w,h,r,color,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+  function drawBox(x,y,w=56,h=42,alpha=1){ctx.save();ctx.globalAlpha=alpha;round(x,y,w,h,4,'#c58a4a','#80572f');ctx.strokeStyle='#e6c18a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+w*.5,y+2);ctx.lineTo(x+w*.5,y+h-2);ctx.moveTo(x+3,y+h*.47);ctx.lineTo(x+w-3,y+h*.47);ctx.stroke();ctx.restore();}
+  function draw(){
+    anim=performance.now();
+    ctx.clearRect(0,0,W,H);
+    const wall=ctx.createLinearGradient(0,0,0,405);wall.addColorStop(0,'#f7f7f5');wall.addColorStop(1,'#d4d8d8');ctx.fillStyle=wall;ctx.fillRect(0,0,W,405);
+    // Warehouse wall panels, loading-dock floor and rubber bumper
+    ctx.fillStyle='#aeb6b9';ctx.fillRect(0,405,W,195);ctx.fillStyle='#79858a';ctx.fillRect(0,405,W,15);ctx.fillStyle='#c4c9ca';ctx.fillRect(0,420,W,5);
+    for(let x=0;x<W;x+=92){ctx.strokeStyle='#e0e3e3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,403);ctx.stroke();ctx.strokeStyle='#c4cacc';ctx.beginPath();ctx.moveTo(x+4,0);ctx.lineTo(x+4,403);ctx.stroke();}
+    for(let x=0;x<W;x+=90){ctx.strokeStyle='#9ba4a7';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,421);ctx.lineTo(x-25,600);ctx.stroke();}ctx.strokeStyle='#929b9f';ctx.beginPath();ctx.moveTo(0,505);ctx.lineTo(W,505);ctx.stroke();
+    // Blue roll cage: rounded steel tubes, crossbars, perforated platform and casters
+    function drawRollCage(x,y,w,h){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#034f9e';ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(x+14,y+h-17);ctx.lineTo(x+14,y+30);ctx.quadraticCurveTo(x+14,y+8,x+36,y+8);ctx.lineTo(x+w-36,y+8);ctx.quadraticCurveTo(x+w-14,y+8,x+w-14,y+30);ctx.lineTo(x+w-14,y+h-17);ctx.moveTo(x+12,y+54);ctx.lineTo(x+w-12,y+54);ctx.moveTo(x+12,y+h-45);ctx.lineTo(x+w-12,y+h-45);ctx.stroke();ctx.strokeStyle='#2375bf';ctx.lineWidth=5;ctx.beginPath();for(let i=1;i<7;i++){const xx=x+i*w/7;ctx.moveTo(xx,y+17);ctx.lineTo(xx,y+h-23);}ctx.stroke();ctx.strokeStyle='#0c5ca8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+15,y+105);ctx.lineTo(x+w-15,y+105);ctx.moveTo(x+15,y+h-82);ctx.lineTo(x+w-15,y+h-82);ctx.stroke();ctx.fillStyle='#d8dcdd';ctx.fillRect(x+20,y+h-32,w-40,17);ctx.fillStyle='#263139';for(let ix=0;ix<8;ix++)for(let iy=0;iy<2;iy++){ctx.beginPath();ctx.ellipse(x+35+ix*(w-70)/7,y+h-27+iy*7,5,3,0,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='#4b5559';ctx.lineWidth=4;[x+39,x+w-39].forEach(cx=>{ctx.beginPath();ctx.moveTo(cx,y+h-16);ctx.lineTo(cx,y+h-5);ctx.stroke();ctx.beginPath();ctx.arc(cx,y+h-1,8,0,Math.PI*2);ctx.fillStyle='#313a40';ctx.fill();ctx.fillStyle='#aeb5b8';ctx.beginPath();ctx.arc(cx,y+h-1,3,0,Math.PI*2);ctx.fill();});ctx.restore();}
+    // Long, open rear portal of the van; the white frame and red load-limit stripe make the opening clear
+    round(van.x-31,van.y-42,van.w+62,van.h+74,7,'#f4f5f4','#a9b1b4');
+    ctx.fillStyle='#cbd0d1';ctx.fillRect(van.x-25,van.y-33,van.w+50,22);ctx.fillStyle='#b41129';ctx.fillRect(van.x-25,van.y-11,van.w+50,11);ctx.fillStyle='#fff';ctx.font='700 10px system-ui';ctx.fillText('BELADUNGSOBERGRENZE',van.x+12,van.y-3);ctx.fillText('BELADUNGSOBERGRENZE',van.x+245,van.y-3);ctx.fillText('BELADUNGSOBERGRENZE',van.x+475,van.y-3);
+    round(van.x-12,van.y-5,van.w+24,van.h+20,4,'#333b40','#737c80');
+    // Perspective cargo bay: inner walls taper toward the far end, with real panel seams and rails
+    ctx.save();ctx.beginPath();ctx.moveTo(van.x+4,van.y+7);ctx.lineTo(van.x+van.w-4,van.y+7);ctx.lineTo(van.x+van.w-55,van.y+van.h-9);ctx.lineTo(van.x+55,van.y+van.h-9);ctx.closePath();const inside=ctx.createLinearGradient(van.x,van.y,van.x,van.y+van.h);inside.addColorStop(0,'#f5f5f2');inside.addColorStop(.6,'#e1e3e1');inside.addColorStop(1,'#bcc3c4');ctx.fillStyle=inside;ctx.fill();ctx.clip();
+    ctx.strokeStyle='#c4cacc';ctx.lineWidth=2;for(let y=van.y+38;y<van.y+van.h-20;y+=42){ctx.beginPath();ctx.moveTo(van.x+8,y);ctx.lineTo(van.x+van.w-8,y);ctx.stroke();}
+    ctx.fillStyle='#a7192c';ctx.fillRect(van.x+12,van.y+57,van.w-24,8);ctx.fillStyle='#fff';ctx.font='700 9px system-ui';ctx.fillText('BELADUNGSOBERGRENZE',van.x+45,van.y+64);ctx.fillText('BELADUNGSOBERGRENZE',van.x+335,van.y+64);
+    // Side cargo rails and loading rollers create a long, deep interior
+    ctx.strokeStyle='#727e83';ctx.lineWidth=8;[van.y+112,van.y+188,van.y+265,van.y+van.h-42].forEach((y,i)=>{ctx.beginPath();ctx.moveTo(van.x+24+i*5,y);ctx.lineTo(van.x+van.w-24-i*5,y);ctx.stroke();ctx.strokeStyle='#dce0e0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(van.x+25+i*5,y-2);ctx.lineTo(van.x+van.w-25-i*5,y-2);ctx.stroke();ctx.strokeStyle='#727e83';ctx.lineWidth=8;});
+    ctx.fillStyle='#7e898d';for(let i=0;i<22;i++){const xx=van.x+35+i*(van.w-70)/21;ctx.fillRect(xx,van.y+van.h-27,5,20);}ctx.restore();
+    // Thick door posts, exposed hinges and folded side doors
+    ctx.fillStyle='#f7f8f6';ctx.fillRect(van.x-28,van.y-12,28,van.h+36);ctx.fillRect(van.x+van.w,van.y-12,28,van.h+36);ctx.fillStyle='#d2d7d8';ctx.fillRect(van.x-8,van.y+4,8,van.h+8);ctx.fillRect(van.x+van.w,van.y+4,8,van.h+8);ctx.strokeStyle='#68747a';ctx.lineWidth=5;[van.y+28,van.y+110,van.y+210,van.y+van.h-27].forEach(y=>{ctx.beginPath();ctx.moveTo(van.x-25,y);ctx.lineTo(van.x-8,y);ctx.moveTo(van.x+van.w+8,y);ctx.lineTo(van.x+van.w+25,y);ctx.stroke();});
+    ctx.fillStyle='#eb7d00';ctx.font='800 17px system-ui';ctx.fillText('trans-o-flex',van.x+28,van.y+31);
+    // Parcels set down on the cargo floor
+    boxes.filter(b=>b.loaded).forEach(b=>drawBox(b.x,b.y,50,37,.96));
+    drawRollCage(crate.x-7,crate.y-9,crate.w+14,crate.h+16);
+    boxes.filter(b=>!b.loaded).forEach(b=>{if(drag&&drag.box===b)return;drawBox(b.x,b.y,48,36,.97);});
+    // Andrej repeatedly crosses the full loading portal and temporarily blocks the drop zone
+    const phase=(Math.sin(anim/290)+1)/2,personX=blocked?van.x+van.w*.52:van.x+75+phase*(van.w-150);
+    if(andrej.complete&&andrej.naturalWidth){const personH=van.h-3,personW=personH*andrej.naturalWidth/andrej.naturalHeight;ctx.drawImage(andrej,personX-personW/2,van.y+56,personW,personH);}
+    if(blocked){round(van.x+van.w*.34,van.y+82,van.w*.32,43,12,'#fff1df','#eda64a');ctx.fillStyle='#8b4d00';ctx.textAlign='center';ctx.font='800 16px system-ui';ctx.fillText('ANDREJ BLOCKIERT DEN EINGANG!',van.x+van.w*.5,van.y+109);ctx.textAlign='left';}
+    if(drag){drawBox(drag.x-24,drag.y-18,48,36,.9);}
+    if(!started){ctx.fillStyle='#17212a99';ctx.fillRect(0,0,W,H);round(285,193,630,165,20,'#fff','#e4e8eb');ctx.fillStyle='#20262d';ctx.textAlign='center';ctx.font='800 28px system-ui';ctx.fillText('Погрузи 10 коробок за 40 секунд',600,249);ctx.fillStyle='#5d6872';ctx.font='18px system-ui';ctx.fillText('Андрей быстро мечется через проём и мешает загрузке',600,291);ctx.textAlign='left';}
+    requestAnimationFrame(draw);
+  }
+  function update(){countEl.textContent=`Коробки: ${loaded}/10`;scoreEl.textContent=`Очки: ${score}`;timerEl.textContent=`Время: ${timeLeft}`;}
+  function layoutBoxes(){boxes.length=0;for(let i=0;i<10;i++){const col=i%4,row=Math.floor(i/4);boxes.push({x:crate.x+31+col*59,y:crate.y+24+row*43,loaded:false});}}
+  function start(){if(running)return;layoutBoxes();loaded=0;score=0;timeLeft=40;started=true;running=true;blocked=false;startedAt=performance.now();nextBlockAt=startedAt+1400+Math.random()*800;statusEl.textContent='Перетаскивай коробки в кузов и следи за Андреем!';startBtn.textContent='Начать заново';update();clock=window.setInterval(()=>{if(!running)return;const now=performance.now();timeLeft=Math.max(0,40-Math.ceil((now-startedAt)/1000));if(!blocked&&now>=nextBlockAt){blocked=true;blockUntil=now+1250+Math.random()*500;}if(blocked&&now>=blockUntil){blocked=false;nextBlockAt=now+900+Math.random()*1200;}update();if(timeLeft===0)end(false);},100);}
+  function end(won){running=false;clearInterval(clock);statusEl.textContent=won?`Отлично! Все 10 коробок в машине — ${score} очков!`:`Время вышло: загружено ${loaded} из 10, очков ${score}. Попробуй ещё раз!`;}
+  function pointer(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+  canvas.addEventListener('pointerdown',e=>{if(!running||drag)return;const p=pointer(e);const b=[...boxes].reverse().find(item=>!item.loaded&&p.x>=item.x&&p.x<=item.x+48&&p.y>=item.y&&p.y<=item.y+36);if(b){drag={box:b,...p};canvas.setPointerCapture(e.pointerId);}});
+  canvas.addEventListener('pointermove',e=>{if(drag){const p=pointer(e);drag.x=p.x;drag.y=p.y;}});
+  canvas.addEventListener('pointerup',e=>{if(!drag)return;const p=pointer(e),b=drag.box;drag=null;const inVan=p.x>van.x+38&&p.x<van.x+van.w-38&&p.y>van.y+83&&p.y<van.y+van.h-18;if(inVan){if(blocked){statusEl.textContent='Андрей перегородил проём — попробуй снова через секунду!';}else{b.loaded=true;const col=loaded%7,row=Math.floor(loaded/7);b.x=van.x+48+col*82;b.y=van.y+van.h-83-row*44;loaded++;score+=10;statusEl.textContent=`Коробка загружена! +10 очков. Осталось: ${10-loaded}.`;update();if(loaded===10)end(true);}}else statusEl.textContent='Перетащи коробку глубже, внутрь грузового отсека!';});
+  startBtn.addEventListener('click',start);layoutBoxes();update();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
