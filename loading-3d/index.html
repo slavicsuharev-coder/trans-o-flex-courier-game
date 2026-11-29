@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google" content="notranslate">
+  <script>const loadingLanguage=new URLSearchParams(location.search);if(loadingLanguage.get('embedded')==='1')document.documentElement.lang=loadingLanguage.get('lang')==='ro'?'ro':'de';</script>
+  <meta name="theme-color" content="#e97500">
+  <meta name="description" content="Отдельная 3D-мини-игра о погрузке фургона Trans-o-Flex. Перетащите коробки из синей тележки в кузов, пока Андрей не мешает.">
+  <title>Погрузка фургона 3D · Trans-o-Flex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body translate="no" class="notranslate">
+  <main class="game" aria-label="3D-игра «Погрузка фургона»">
+    <canvas id="scene" aria-label="3D-сцена: белый фургон, синяя тележка с коробками и курьер Андрей"></canvas>
+    <div id="andrejSprite" class="andrej-sprite" role="img" aria-label="Андрей идёт перед кузовом в оранжевой форме">
+      <img id="andrejLegLeft" class="andrej-part leg-left" src="assets/andrej.png" alt="" aria-hidden="true">
+      <img id="andrejLegRight" class="andrej-part leg-right" src="assets/andrej.png" alt="" aria-hidden="true">
+      <img id="andrejArmLeft" class="andrej-part arm-left" src="assets/andrej.png" alt="" aria-hidden="true">
+      <img id="andrejArmRight" class="andrej-part arm-right" src="assets/andrej.png" alt="" aria-hidden="true">
+      <img id="andrejBody" class="andrej-part body-part" src="assets/andrej.png" alt="" aria-hidden="true">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand" aria-label="Trans-o-Flex"><span class="brand-icon">↪</span><span>trans-o-flex</span></div>
+      <div class="title-block"><span class="eyebrow" id="eyebrow">ОТДЕЛЬНАЯ 3D-МИНИ-ИГРА</span><h1 id="sceneTitle">Погрузка фургона</h1></div>
+      <div class="stats" id="stats" hidden>
+        <span class="stat"><small id="boxesLabel">КОРОБКИ</small><strong id="count">0/10</strong></span>
+        <span class="stat"><small id="pointsLabel">ОЧКИ</small><strong id="score">0</strong></span>
+        <span class="stat timer"><small id="timeLabel">ВРЕМЯ</small><strong id="timer">60</strong></span>
+        <button id="restart" class="restart" type="button" title="Начать заново" aria-label="Начать заново">↻</button>
+      </div>
+    </header>
+
+    <div class="scene-label cage-label" aria-hidden="true"><span class="dot blue"></span> <span id="cageLabel">КОРОБКИ</span></div>
+    <div class="scene-label van-label" aria-hidden="true"><span class="dot orange"></span> <span id="vanLabel">КУЗОВ</span></div>
+    <div class="blocked" id="blocked" hidden><span>✋</span> <span id="blockedLabel">Андрей у входа!</span></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="bottom-bar" id="bottomBar" hidden>
+      <div class="instruction"><span class="mouse-icon" aria-hidden="true">☝</span><span><span id="instruction">Возьмите коробку из синей тележки и перетащите её в кузов.</span><small id="instructionSmall">Когда Андрей закрывает проход, подождите немного.</small></span></div>
+      <div class="progress" aria-label="Прогресс загрузки"><div id="progressFill"></div></div>
+    </div>
+
+    <section class="overlay" id="startOverlay" aria-labelledby="startTitle">
+      <div class="card">
+        <div class="card-mark">3D</div>
+        <p class="card-eyebrow" id="startEyebrow">TRANS-O-FLEX · ПОГРУЗКА</p>
+        <h2 id="startTitle">Коробки ждут.<br><em>Андрей — нет.</em></h2>
+        <p class="card-copy" id="startCopy">Перенесите 10 обычных коробок из синей тележки в фургон. Но Андрей всё время оказывается прямо у входа!</p>
+        <div class="rules"><span id="ruleDrag">☝ Перетаскивайте пальцем или мышью</span><span id="ruleTime">⏱ У вас 60 секунд</span></div>
+        <button id="start" class="primary" type="button">Начать погрузку</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="endOverlay" hidden aria-labelledby="endTitle">
+      <div class="card end-card">
+        <div class="card-mark" id="endMark">✓</div>
+        <p class="card-eyebrow" id="endEyebrow">МАРШРУТ ГОТОВ</p>
+        <h2 id="endTitle">Фургон загружен!</h2>
+        <p class="card-copy" id="endCopy"></p>
+        <button id="again" class="primary" type="button">Сыграть ещё раз</button>
+      </div>
+    </section>
+    <div class="webgl-error" id="webglError" hidden><span id="webglErrorText">Не удалось включить WebGL. Откройте игру в современном браузере с аппаратным ускорением.</span><button id="webglContinue" type="button" hidden>Продолжить маршрут</button></div>
+  </main>
+  <audio id="loadingMusic" src="../assets/conveyor-groove.mp3" loop preload="none"></audio>
+  <audio id="andrejLaugh" src="../assets/andrej-laugh.mp3" preload="auto"></audio>
+  <script src="game.js?v=6" defer></script>
+</body>
+</html>
