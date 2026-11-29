@@ -2075,7 +2075,7 @@
     window.addEventListener('message',event=>{
       if(event.source!==fuelFrame.contentWindow||event.data?.type!=='tankpool-refuel-complete'||game.state!=='fuel-stop')return;
       const filled=Number(event.data.fuel),earned=Number(event.data.points);
-      if(!Number.isInteger(filled)||filled<0||filled>30||earned!==filled*2)return;
+      if(!Number.isInteger(filled)||filled<0||filled>60||earned!==filled*2)return;
       const credited=Math.min(filled,Math.max(0,100-game.diesel));game.diesel+=credited;game.fuelLegStart+=credited;game.score+=earned;game.scoreDelta=earned;game.scorePop=tr('scorePop',{points:`+${earned}`});game.popUntil=performance.now()+2000;scoreLabel.textContent=tr('scoreLabel',{score:game.score});refreshDieselGauge();resumeDrivingAfterFuel();
     });
     function advanceRoute(){
