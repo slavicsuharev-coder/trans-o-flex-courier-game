@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google" content="notranslate">
   <title>Courier route game</title>
-
-
-
-
   <style>
     :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #20242b; background: #f3f5f7; }
     * { box-sizing: border-box; }
@@ -912,6 +908,9 @@
     }
     let leaderboardReturnTarget = 'courier';
     const translations = {
+Warning: truncated output (original token count: 4361)
+Total output lines: 70
+
       de: {
         splashKicker:'NEUES SPIEL', splashGame:'KURIER-SPIEL',
         pageTitle:'Kurierroute — Spiel', gameTitle:'Kurier auf Tour', chooseCourier:'Kurier auswählen', packageCount:'14 Pakete', routeDuration:'3:00 für die Lieferroute',
@@ -940,10 +939,7 @@
         scoreLabel:'Puncte: {score}', complaintsLabel:'Reclamații: {count}', routeTimeLabel:'Timp rămas: {time}', returnsLabel:'Retururi: {count}', progressLabel:'Opriri: {done}/{total} · rămase {remaining}',
         leaderboardTitle:'Clasament', leaderboardEyebrow:'PROVOCAREA CURIERILOR', leaderboardButton:'🏆 Vezi clasamentul', leaderboardLoading:'Se încarcă clasamentul…', leaderboardEmpty:'Nu există încă rezultate. Joacă o rundă pentru primul rezultat.', leaderboardError:'Clasamentul nu este disponibil acum. Încearcă din nou mai târziu.', leaderboardSaveError:'Rezultatul tău nu a putut fi salvat. Clasamentul este afișat în continuare.', leaderboardClose:'Închide', leaderboardPoints:'puncte', leaderboardDetails:'{delivered}/14 livrate · {returns} retururi · {time} rămase',
         secondsDelta:'{sign}{seconds} secunde', startPrompt:'Alege curierul și pornește pe traseu.', startAction:'Începe traseul',
-        directorEyebrow:'Andrej Koch · TKA GmbH', directorTitle:'La mulți ani și bun venit în echipă!', directorMessage:'La mulți ani! Mă numesc Andrej Koch și sunt directorul companiei TKA GmbH. Mă bucur că ni te-ai alăturat. Lucrează responsabil, ai grijă de colete și drum bun prin orașul de iarnă!', okContinue:'OK, continuă', stampMessage:'Înregistrează timpul de lucru, apoi continuă traseul.',
-        languageTitle:'Bitte wählen Sie eine Sprache', languageHint:'Bitte wählen Sie Deutsch oder Rumänisch.', rulesEyebrow:'PE SCURT', rulesTitle:'Cum joci', rulesIntro:'Pornește la drum, livrează colete și adună puncte.', rulesAuthor:'Un joc creat de Veaceslav Suharev',
-        rules:['14 opriri în 3 minute.','Mergi la adresă și alege unde lași coletul.','Pe drum apar alimentarea, masa și surprizele.'], rulesButton:'OK, am înțeles', speedSlow:'Încet', speedFast:'Repede', speedWarning:'La viteză mare, riști controlul poliției și amendă.', policeEyebrow:'POLIȚIA', policeTitle:'Control al poliției!', policeMessage:'Ai mers prea repede. Polițistul te oprește.', policeFine:'Amendă: −10 secunde · −20 puncte', policeContinue:'Continuă traseul', policeCarAlt:'Mașină de poliție germană, albastră și argintie, cu girofar aprins', policeOfficerAlt:'Polițistul german Costin', fuelOfferTitle:'Motorina este pe terminate', fuelOfferMessage:'Au rămas {liters} l. Vrei să alimentezi acum?', fuelOfferYes:'Da, alimentează', fuelOfferNo:'Nu, continuă',
-        courierTitle:'Alege curierul', courierHint:'Alege-ți numele din listă sau un curier nou.', profileEyebrow:'Curier Trans-o-Flex', profileLabel:'Scrie-ți numele sau prenumele', namePlaceholder:'De exemplu: Ion Popescu', yourName:'numele tău', newCourier:'Curier nou', rulesArtCaption:'Opriri · 3:00',
+        directorEyebrow:'Andrej Koch · TKA GmbH', directorTitle:'La mulți ani și bun venit în echipă!', directorMessage:'La mulți ani! Mă numesc Andrej Koch și sunt directorul companiei TKA GmbH. Mă bucur că ni te-ai alăturat. Lucrează responsabil, ai grijă de colete și drum bun prin orașul de iarnă!', okContinue:'OK, continuă', stampMessage:'Înregistrea…361 tokens truncated…· 3:00',
         courierGreeting:'Mă numesc {name}. Astăzi voi livra coletele cu grijă și voi încerca să adun cât mai multe puncte. Drum bun!', cancel:'Anulează', backToList:'Înapoi la listă', continue:'Continuă', nameRequired:'Scrie-ți numele sau prenumele.', courierIdentity:'Curier: {name}',
         loadingTitle:'Încarcă duba', loadingLead:'Încarcă 14 cutii în 30 de secunde. Fiecare cutie valorează 10 puncte.', loadingHint:'Ia cutiile de sus din container și așază-le stabil în dubă. Cutiile de jos stau pe podea.', loadingStart:'Începe încărcarea', loadingContinue:'Continuă traseul', loadingCount:'Cutii: {loaded}/14', loadingScore:'Puncte: {score}', loadingTimer:'Timp: {time}', loadingBlocked:'Andrej blochează intrarea — așteaptă puțin și încearcă din nou.', loadingBlockedBanner:'ANDREJ BLOCHEAZĂ INTRAREA!', loadingMissed:'Trage cutia în compartimentul dubei.', loadingScored:'Cutie încărcată! +10 puncte. Au rămas: {remaining}.', loadingComplete:'Toate cele 14 cutii sunt încărcate! +140 puncte.', loadingPartial:'Timpul a expirat: {loaded}/14 cutii încărcate, +{score} puncte.', loadingCanvasAlt:'Ia cutiile de sus din container și așază-le stabil în dubă.', loadingStartBanner:'Încarcă 14 cutii în 30 de secunde', loadingAndrejBanner:'Andrej traversează deschiderea și îngreunează încărcarea.', loadingCarryScore:'Puncte de încărcare: +{score}',
         courierAlt:'Ilustrație cu curierul {name}', customCourierAlt:'Curier desenat în uniformă portocalie', directorAlt:'Ilustrație cu directorul în costum și cască',
@@ -1258,8 +1254,7 @@
       refreshFoodEconomy();refreshFoodProducts();foodBack.textContent=tr('foodBack');foodBack.focus({preventScroll:true});foodCard.scrollTop=0;
     }
     function openFoodStop(){
-      if(game.foodStopUsed)return;
-      game.foodStopUsed=true;
+      if(game.foodStops>=2)return;
       if(game.money<1&&game.score<POINTS_PER_EURO){game.hungerOut=true;game.foodNoPoints=true;finishRoute(true);return;}
       game.foodStops++;markMajorEvent();
       setMusicScene('food');
@@ -1276,7 +1271,8 @@
       }
       if(item.meal===false&&game.money-item.price+Math.floor(Math.max(0,game.score)/POINTS_PER_EURO)<1){foodPurchaseNotice.textContent=tr('foodNeedMealFirst');return;}
       game.money-=item.price;game.hunger=Math.min(100,game.hunger+item.satiety);refreshHungerGauge();refreshFoodEconomy();refreshFoodProducts();
-      if(item.meal===false||game.hunger<=FOOD_HUNGER_THRESHOLD){
+      const stopThreshold=game.foodStops===1?FOOD_HUNGER_THRESHOLD:FOOD_SECOND_HUNGER_THRESHOLD;
+      if(item.meal===false||game.hunger<=stopThreshold){
         if(game.money<1&&game.score<POINTS_PER_EURO){game.hungerOut=true;game.foodNoPoints=true;finishRoute(true);return;}
         foodPurchaseNotice.textContent=tr(item.meal===false?'foodDrinkOnly':'foodStillHungry');return;
       }
@@ -1343,7 +1339,7 @@
     const FUEL_OFFER_LITERS=8, MIN_MAJOR_EVENT_STOP_GAP=2;
     const FUEL_PER_LEG = 5;
     const ROUTE_START_PAN = 100;
-    const FOOD_HUNGER_THRESHOLD=0,FOOD_HUNGER_DRAIN_PER_SECOND=1.3,POINTS_PER_EURO=10;
+    const FOOD_HUNGER_THRESHOLD=15,FOOD_SECOND_HUNGER_THRESHOLD=0,FOOD_HUNGER_DRAIN_PER_SECOND=1.3,POINTS_PER_EURO=10;
     const foodShops=[
       {id:'pizza',icon:'🍕',photo:'assets/food-shop-pizza.jpg',interior:'assets/food-interior-pizza.jpg',interiorAlt:{de:'Scott an der Theke seiner Pizzeria mit frischer Pizza',ro:'Scott la tejgheaua pizzeriei, cu pizza proaspătă'},photoAlt:{de:'Frisch gebackene Pizza',ro:'Pizza proaspăt coaptă'},portrait:'assets/food-owner-scott.png',portraitAlt:{de:'Scott, lächelnder Inhaber der Pizzeria',ro:'Scott, proprietarul zâmbitor al pizzeriei'},name:{de:'Scotts Pizzeria',ro:'Pizzeria lui Scott'},about:{de:'Frisch aus dem Ofen',ro:'Proaspătă, scoasă din cuptor'},ownerShort:{de:'SCOTT · PIZZERIA',ro:'SCOTT · PIZZERIE'},ownerLine:{de:'Scott · Inhaber der Pizzeria',ro:'Scott · proprietarul pizzeriei'},brand:{de:'Scotts Pizzeria',ro:'Pizzeria lui Scott'},category:{de:'PIZZERIA',ro:'PIZZERIE'},stamp:{de:'SCOTTS LADEN',ro:'LOCAȚIA LUI SCOTT'},caption:{de:'Willkommen! Such dir etwas Leckeres aus.',ro:'Bun venit! Alege ceva gustos.'},items:[
         {icon:'🍕',name:{de:'Pizzastück',ro:'Felie de pizza'},description:{de:'Klein und schnell',ro:'Gustare rapidă'},price:2,satiety:24},
@@ -1362,7 +1358,7 @@
         {icon:'🍓',name:{de:'Frucht-Smoothie',ro:'Smoothie de fructe'},description:{de:'Fruchtig und kühl',ro:'Răcoritor și gustos'},price:2,satiety:25},
         {icon:'🥛',name:{de:'Sättigender Shake',ro:'Shake nutritiv'},description:{de:'Nahrhaft und cremig',ro:'Hrănitor și cremos'},price:4,satiety:44}]},
     ];
-    const game = { state: 'ready', speedMode: 'slow', fastOnThisLeg:false, fastLegsCompleted:0, policeStops:0, policePending:0, policeCheckedStop:-1, lastMajorEventStop:-99, fuelOffers:0, lastFuelOfferStop:-1, x: 20, travel: 0, cityOffset: 0, travelStartPan: 0, travelTargetPan: 0, travelTotal: 0, travelDuration: 0, legElapsed: 0, score: 0, timeBonus:0, loadingScore: 0, money:0, hunger:100, hungerOut:false, foodNoPoints:false, foodStops:0, foodStopUsed:false, diesel:50, fuelLegStart:50, fuelRate:FUEL_PER_LEG, fuelOut:false, dieselWarned:false, delivered: 0, returns: 0, complaints: 0, scenarios: [], person: 0, parcel: 0, stop: 0, last: 0, routeTime: 0, timeLeft: ROUTE_TIME_LIMIT, clockLast: 0, stampReminderShown: false };
+    const game = { state: 'ready', speedMode: 'slow', fastOnThisLeg:false, fastLegsCompleted:0, policeStops:0, policePending:0, policeCheckedStop:-1, lastMajorEventStop:-99, fuelOffers:0, lastFuelOfferStop:-1, x: 20, travel: 0, cityOffset: 0, travelStartPan: 0, travelTargetPan: 0, travelTotal: 0, travelDuration: 0, legElapsed: 0, score: 0, timeBonus:0, loadingScore: 0, money:0, hunger:100, hungerOut:false, foodNoPoints:false, foodStops:0, diesel:50, fuelLegStart:50, fuelRate:FUEL_PER_LEG, fuelOut:false, dieselWarned:false, delivered: 0, returns: 0, complaints: 0, scenarios: [], person: 0, parcel: 0, stop: 0, last: 0, routeTime: 0, timeLeft: ROUTE_TIME_LIMIT, clockLast: 0, stampReminderShown: false };
     const engineAudio={context:null,bus:null,filter:null,low:null,chug:null,air:null,active:false,siren:null};
     function prepareEngineAudio(){
       if(engineAudio.context)return engineAudio;
@@ -1676,8 +1672,9 @@
     }
     function updateHungerDuringDrive(dt){
       const nextHunger=Math.max(0,game.hunger-dt*FOOD_HUNGER_DRAIN_PER_SECOND);
-      game.hunger=game.hunger>FOOD_HUNGER_THRESHOLD&&nextHunger<FOOD_HUNGER_THRESHOLD?FOOD_HUNGER_THRESHOLD:nextHunger;
-      if(game.hunger<=FOOD_HUNGER_THRESHOLD)openFoodStop();
+      const trigger=game.foodStops===0?FOOD_HUNGER_THRESHOLD:FOOD_SECOND_HUNGER_THRESHOLD;
+      game.hunger=game.hunger>trigger&&nextHunger<trigger?trigger:nextHunger;
+      if(game.foodStops<2&&game.hunger<=trigger)openFoodStop();
       refreshHungerGauge();
     }
     function draw(now) {
@@ -1942,7 +1939,7 @@
       clearTimeout(resultsTimer);resultsDialog.hidden=true;creditsDialog.hidden=true;leaderboardSavePromise=null;
       setMusicScene('main');
       rememberCourierPlayed();
-      game.speedMode='slow';game.fastOnThisLeg=false;game.fastLegsCompleted=0;game.policeStops=0;game.policePending=0;game.policeCheckedStop=-1;game.lastMajorEventStop=-99;game.fuelOffers=0;game.lastFuelOfferStop=-1;game.score=game.loadingScore||0;game.timeBonus=0;game.money=0;game.hunger=100;game.hungerOut=false;game.foodNoPoints=false;game.foodStops=0;game.foodStopUsed=false;game.delivered=0;game.returns=0;game.complaints=0;game.scoreDelta=0;game.stop=0;game.diesel=50;game.fuelLegStart=50;game.fuelOut=false;game.dieselWarned=false;foodDialog.hidden=true;message.classList.remove('diesel-warning');game.stampReminderShown=false;game.x=20;game.travel=0;game.cityOffset=ROUTE_START_PAN;game.travelTotal=0;game.legElapsed=0;game.packageAtDoor=false;game.routeTime=0;game.timeLeft=ROUTE_TIME_LIMIT;game.clockLast=performance.now();refreshDieselGauge();refreshHungerGauge();refreshFoodEconomy();refreshSpeedControls();
+      game.speedMode='slow';game.fastOnThisLeg=false;game.fastLegsCompleted=0;game.policeStops=0;game.policePending=0;game.policeCheckedStop=-1;game.lastMajorEventStop=-99;game.fuelOffers=0;game.lastFuelOfferStop=-1;game.score=game.loadingScore||0;game.timeBonus=0;game.money=0;game.hunger=100;game.hungerOut=false;game.foodNoPoints=false;game.foodStops=0;game.delivered=0;game.returns=0;game.complaints=0;game.scoreDelta=0;game.stop=0;game.diesel=50;game.fuelLegStart=50;game.fuelOut=false;game.dieselWarned=false;foodDialog.hidden=true;message.classList.remove('diesel-warning');game.stampReminderShown=false;game.x=20;game.travel=0;game.cityOffset=ROUTE_START_PAN;game.travelTotal=0;game.legElapsed=0;game.packageAtDoor=false;game.routeTime=0;game.timeLeft=ROUTE_TIME_LIMIT;game.clockLast=performance.now();refreshDieselGauge();refreshHungerGauge();refreshFoodEconomy();refreshSpeedControls();
       logGameActivity('game_started',{playerName:activeCourierName});
       clearTimeout(timeDeltaTimer);timeDeltaLabel.hidden=true;refreshRouteProgress();
       if(game.loadingScore){game.scorePop=tr('loadingCarryScore',{score:game.loadingScore});game.popUntil=performance.now()+1800;}else{game.popUntil=0;}
