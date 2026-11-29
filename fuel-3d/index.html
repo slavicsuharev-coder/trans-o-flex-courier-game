@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google" content="notranslate">
+  <script>if(new URLSearchParams(location.search).get('lang')==='ro')document.documentElement.lang='ro';</script>
+  <meta name="theme-color" content="#07101b">
+  <title>Tankpool24 · 3D-Tankspiel</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body translate="no" class="notranslate">
+  <main class="game" aria-label="Tankpool24 Tankspiel">
+    <picture class="station-photo" aria-hidden="true">
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/station-portrait.jpg">
+      <img src="assets/station-wide.jpg" alt="">
+    </picture>
+    <div class="station-brand" aria-hidden="true">tankpool<strong>24</strong></div>
+    <img id="tree" class="tree" src="assets/spruce.png" alt="" draggable="false">
+    <img id="truck" class="truck" src="../assets/trans-o-flex-truck.png" alt="" draggable="false">
+    <img id="bogdan" class="bogdan" src="assets/bogdan-reaching.png" alt="Bogdan" draggable="false">
+    <div id="touchSurface" class="touch-surface" aria-label="Zapfpistole zum Tankdeckel ziehen"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <svg id="hoseLayer" class="hose-layer" aria-hidden="true">
+      <path id="hoseShadow" class="hose-shadow"></path>
+      <path id="hose" class="hose"></path>
+      <g id="nozzle" class="nozzle">
+        <path d="M -9 -8 L 2 -16 L 14 -16 L 17 -11 L 6 -7 L 4 12 L -7 12 Z" fill="#151f28" stroke="#708594" stroke-width="2"/>
+        <path d="M 6 -11 L 27 -21 L 32 -17 L 13 -6 Z" fill="#c6d7de" stroke="#5e707d" stroke-width="1.5"/>
+        <path d="M -7 4 L 6 4" stroke="#e5373d" stroke-width="4"/>
+        <path d="M -9 12 L 3 12" stroke="#95a9b4" stroke-width="2"/>
+      </g>
+    </svg>
+    <div id="tankTarget" class="tank-target" aria-hidden="true"><span></span></div>
+    <div id="pumpTarget" class="pump-target" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand"><span>tankpool</span><strong>24</strong></div>
+      <div class="title-block"><small id="eyebrow">TRANS-O-FLEX · TANKPAUSE</small><h1 id="sceneTitle">Diesel tanken</h1></div>
+      <div class="stats" id="stats" hidden>
+        <span class="stat"><small id="fuelLabel">DIESEL</small><strong id="fuel">0 L</strong></span>
+        <span class="stat points"><small id="pointsLabel">PUNKTE</small><strong id="points">0</strong></span>
+        <span class="stat timer"><small id="timeLabel">ZEIT</small><strong id="timer">0:30</strong></span>
+      </div>
+    </header>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    <div id="bottomBar" class="bottom-bar" hidden>
+      <span class="icon" aria-hidden="true">☝</span>
+      <span class="instruction"><strong id="instruction">Zieh die Zapfpistole zum Tankdeckel.</strong><small id="instructionSmall">Wenn Bogdan den Schlauch wegnimmt, verbinde ihn erneut.</small></span>
+      <div class="fuel-meter" aria-label="Diesel"><div id="fuelFill"></div></div>
+    </div>
+
+    <section class="overlay" id="intro" aria-labelledby="introTitle">
+      <div class="card">
+        <div class="card-mark">24</div>
+        <p class="card-eyebrow" id="introEyebrow">TANKPOOL24 · 3D-TANKSPIEL</p>
+        <h2 id="introTitle">Volltanken.<br><em>Wenn Bogdan dich lässt.</em></h2>
+        <p id="introCopy" class="card-copy">Zieh die Zapfpistole von der Säule zum Tankdeckel des Transporters. Bogdan kommt hinter dem Baum hervor und wirft den Schlauch zurück.</p>
+        <div class="rules"><span id="ruleFuel">⛽ +1 Liter und +2 Punkte pro Sekunde</span><span id="ruleTime">⏱ 30 Sekunden Zeit</span></div>
+        <button id="start" class="primary" type="button">Tanken starten</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="result" hidden aria-labelledby="resultTitle">
+      <div class="card">
+        <div class="card-mark">✓</div>
+        <p class="card-eyebrow" id="resultEyebrow">TANKPAUSE BEENDET</p>
+        <h2 id="resultTitle">Weiter geht's!</h2>
+        <p id="resultCopy" class="card-copy"></p>
+        <button id="again" class="primary" type="button">Weiter zur Tour</button>
+      </div>
+    </section>
+  </main>
+  <audio id="fuelMusic" src="../assets/pump-and-hose.mp3" loop preload="none"></audio>
+  <audio id="bogdanLaugh" src="../assets/bogdan-laugh.mp3" preload="auto"></audio>
+  <script src="game.js?v=7" defer></script>
+</body>
+</html>
