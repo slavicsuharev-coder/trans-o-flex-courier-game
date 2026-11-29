@@ -1254,6 +1254,8 @@
       refreshFoodEconomy();refreshFoodProducts();foodBack.textContent=tr('foodBack');foodBack.focus({preventScroll:true});foodCard.scrollTop=0;
     }
     function openFoodStop(){
+      if(game.foodStopUsed)return;
+      game.foodStopUsed=true;
       if(game.money<1&&game.score<POINTS_PER_EURO){game.hungerOut=true;game.foodNoPoints=true;finishRoute(true);return;}
       game.foodStops++;markMajorEvent();
       setMusicScene('food');
@@ -1337,7 +1339,7 @@
     const FUEL_OFFER_LITERS=8, MIN_MAJOR_EVENT_STOP_GAP=2;
     const FUEL_PER_LEG = 5;
     const ROUTE_START_PAN = 100;
-    const FOOD_HUNGER_THRESHOLD=15,FOOD_HUNGER_DRAIN_PER_SECOND=1.3,POINTS_PER_EURO=10;
+    const FOOD_HUNGER_THRESHOLD=0,FOOD_HUNGER_DRAIN_PER_SECOND=1.3,POINTS_PER_EURO=10;
     const foodShops=[
       {id:'pizza',icon:'🍕',photo:'assets/food-shop-pizza.jpg',interior:'assets/food-interior-pizza.jpg',interiorAlt:{de:'Scott an der Theke seiner Pizzeria mit frischer Pizza',ro:'Scott la tejgheaua pizzeriei, cu pizza proaspătă'},photoAlt:{de:'Frisch gebackene Pizza',ro:'Pizza proaspăt coaptă'},portrait:'assets/food-owner-scott.png',portraitAlt:{de:'Scott, lächelnder Inhaber der Pizzeria',ro:'Scott, proprietarul zâmbitor al pizzeriei'},name:{de:'Scotts Pizzeria',ro:'Pizzeria lui Scott'},about:{de:'Frisch aus dem Ofen',ro:'Proaspătă, scoasă din cuptor'},ownerShort:{de:'SCOTT · PIZZERIA',ro:'SCOTT · PIZZERIE'},ownerLine:{de:'Scott · Inhaber der Pizzeria',ro:'Scott · proprietarul pizzeriei'},brand:{de:'Scotts Pizzeria',ro:'Pizzeria lui Scott'},category:{de:'PIZZERIA',ro:'PIZZERIE'},stamp:{de:'SCOTTS LADEN',ro:'LOCAȚIA LUI SCOTT'},caption:{de:'Willkommen! Such dir etwas Leckeres aus.',ro:'Bun venit! Alege ceva gustos.'},items:[
         {icon:'🍕',name:{de:'Pizzastück',ro:'Felie de pizza'},description:{de:'Klein und schnell',ro:'Gustare rapidă'},price:2,satiety:24},
@@ -1356,7 +1358,7 @@
         {icon:'🍓',name:{de:'Frucht-Smoothie',ro:'Smoothie de fructe'},description:{de:'Fruchtig und kühl',ro:'Răcoritor și gustos'},price:2,satiety:25},
         {icon:'🥛',name:{de:'Sättigender Shake',ro:'Shake nutritiv'},description:{de:'Nahrhaft und cremig',ro:'Hrănitor și cremos'},price:4,satiety:44}]},
     ];
-    const game = { state: 'ready', speedMode: 'slow', fastOnThisLeg:false, fastLegsCompleted:0, policeStops:0, policePending:0, policeCheckedStop:-1, lastMajorEventStop:-99, fuelOffers:0, lastFuelOfferStop:-1, x: 20, travel: 0, cityOffset: 0, travelStartPan: 0, travelTargetPan: 0, travelTotal: 0, travelDuration: 0, legElapsed: 0, score: 0, timeBonus:0, loadingScore: 0, money:0, hunger:100, hungerOut:false, foodNoPoints:false, foodStops:0, diesel:50, fuelLegStart:50, fuelRate:FUEL_PER_LEG, fuelOut:false, dieselWarned:false, delivered: 0, returns: 0, complaints: 0, scenarios: [], person: 0, parcel: 0, stop: 0, last: 0, routeTime: 0, timeLeft: ROUTE_TIME_LIMIT, clockLast: 0, stampReminderShown: false };
+    const game = { state: 'ready', speedMode: 'slow', fastOnThisLeg:false, fastLegsCompleted:0, policeStops:0, policePending:0, policeCheckedStop:-1, lastMajorEventStop:-99, fuelOffers:0, lastFuelOfferStop:-1, x: 20, travel: 0, cityOffset: 0, travelStartPan: 0, travelTargetPan: 0, travelTotal: 0, travelDuration: 0, legElapsed: 0, score: 0, timeBonus:0, loadingScore: 0, money:0, hunger:100, hungerOut:false, foodNoPoints:false, foodStops:0, foodStopUsed:false, diesel:50, fuelLegStart:50, fuelRate:FUEL_PER_LEG, fuelOut:false, dieselWarned:false, delivered: 0, returns: 0, complaints: 0, scenarios: [], person: 0, parcel: 0, stop: 0, last: 0, routeTime: 0, timeLeft: ROUTE_TIME_LIMIT, clockLast: 0, stampReminderShown: false };
     const engineAudio={context:null,bus:null,filter:null,low:null,chug:null,air:null,active:false,siren:null};
     function prepareEngineAudio(){
       if(engineAudio.context)return engineAudio;
@@ -1936,7 +1938,7 @@
       clearTimeout(resultsTimer);resultsDialog.hidden=true;creditsDialog.hidden=true;leaderboardSavePromise=null;
       setMusicScene('main');
       rememberCourierPlayed();
-      game.speedMode='slow';game.fastOnThisLeg=false;game.fastLegsCompleted=0;game.policeStops=0;game.policePending=0;game.policeCheckedStop=-1;game.lastMajorEventStop=-99;game.fuelOffers=0;game.lastFuelOfferStop=-1;game.score=game.loadingScore||0;game.timeBonus=0;game.money=0;game.hunger=100;game.hungerOut=false;game.foodNoPoints=false;game.foodStops=0;game.delivered=0;game.returns=0;game.complaints=0;game.scoreDelta=0;game.stop=0;game.diesel=50;game.fuelLegStart=50;game.fuelOut=false;game.dieselWarned=false;foodDialog.hidden=true;message.classList.remove('diesel-warning');game.stampReminderShown=false;game.x=20;game.travel=0;game.cityOffset=ROUTE_START_PAN;game.travelTotal=0;game.legElapsed=0;game.packageAtDoor=false;game.routeTime=0;game.timeLeft=ROUTE_TIME_LIMIT;game.clockLast=performance.now();refreshDieselGauge();refreshHungerGauge();refreshFoodEconomy();refreshSpeedControls();
+      game.speedMode='slow';game.fastOnThisLeg=false;game.fastLegsCompleted=0;game.policeStops=0;game.policePending=0;game.policeCheckedStop=-1;game.lastMajorEventStop=-99;game.fuelOffers=0;game.lastFuelOfferStop=-1;game.score=game.loadingScore||0;game.timeBonus=0;game.money=0;game.hunger=100;game.hungerOut=false;game.foodNoPoints=false;game.foodStops=0;game.foodStopUsed=false;game.delivered=0;game.returns=0;game.complaints=0;game.scoreDelta=0;game.stop=0;game.diesel=50;game.fuelLegStart=50;game.fuelOut=false;game.dieselWarned=false;foodDialog.hidden=true;message.classList.remove('diesel-warning');game.stampReminderShown=false;game.x=20;game.travel=0;game.cityOffset=ROUTE_START_PAN;game.travelTotal=0;game.legElapsed=0;game.packageAtDoor=false;game.routeTime=0;game.timeLeft=ROUTE_TIME_LIMIT;game.clockLast=performance.now();refreshDieselGauge();refreshHungerGauge();refreshFoodEconomy();refreshSpeedControls();
       logGameActivity('game_started',{playerName:activeCourierName});
       clearTimeout(timeDeltaTimer);timeDeltaLabel.hidden=true;refreshRouteProgress();
       if(game.loadingScore){game.scorePop=tr('loadingCarryScore',{score:game.loadingScore});game.popUntil=performance.now()+1800;}else{game.popUntil=0;}
