@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alimentare Tankpool24 — mini-joc</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202830;background:#eef2f4;font-synthesis:none}*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;display:grid;place-items:center}.game{width:min(1180px,100%);background:#fff;border:1px solid #dfe5e9;border-radius:24px;overflow:hidden;box-shadow:0 22px 70px #24374618}.top{padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:950;font-size:20px;letter-spacing:.01em;color:#e53533}.brand span{color:#45494d}.sub{color:#66717c;font-weight:650}.stats{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}.pill{background:#edf2f6;border-radius:14px;padding:11px 14px;font-weight:850;color:#334656;white-space:nowrap}.pill.score{background:#fff0db;color:#a95000}.stage{position:relative;background:#dce7eb}.stage canvas{display:block;width:100%;height:auto;touch-action:none}.below{display:flex;align-items:center;gap:15px;justify-content:space-between;padding:15px 20px 19px}.status{margin:0;color:#46535e;font-weight:700;min-height:26px}.button{border:0;border-radius:14px;background:#ed8500;color:white;padding:14px 22px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 7px 18px #e2830033}.button:hover{background:#d97700}.button.secondary{background:#344a5d;box-shadow:none}.instructions{padding:0 22px 17px;color:#67737d;font-size:14px}.modal{position:absolute;inset:0;display:grid;place-items:center;background:#17232eb0;padding:18px}.modal[hidden]{display:none}.card{width:min(510px,100%);padding:24px;border-radius:22px;background:white;box-shadow:0 25px 80px #0004}.card h1{margin:0 0 9px;font-size:clamp(23px,4vw,34px);line-height:1.1}.card p{color:#596671;line-height:1.5;margin:8px 0 18px}.tag{color:#e53533;font-size:12px;font-weight:950;letter-spacing:.13em;text-transform:uppercase}.rule{display:grid;grid-template-columns:38px 1fr;gap:10px;margin:10px 0;color:#46515b;font-weight:650}.rule b{color:#d87a00}.hide{display:none!important}@media(max-width:620px){body{padding:0;background:#fff}.game{border-radius:0;border:0;min-height:100vh}.top{padding:14px}.stats{margin-left:0;width:100%}.pill{font-size:13px;padding:9px 11px}.below{align-items:stretch;flex-direction:column}.below .button{width:100%}.instructions{padding-bottom:20px}}
+</style>
+<style>
+.brand{font-style:italic;letter-spacing:-.04em;color:#d9f5ff}.brand span{color:#ff5b62}
+:root{color-scheme:dark;color:#e8f7ff;background:#07101b}
+body{background:radial-gradient(ellipse at 50% -20%,#183a55 0,#0a1727 48%,#050b14 100%)}
+.game{background:#0d1a29;border-color:#85eaff3b;box-shadow:0 24px 80px #0008,0 0 35px #2dd4ff12}
+.top{background:linear-gradient(110deg,#122438,#0d1928);border-bottom:1px solid #8feaff25}
+.sub,.status,.instructions{color:#b5cbd8}
+.pill{background:#13273a;color:#d9f7ff;border:1px solid #69d9f733}
+.pill.score{color:#ffc978;background:#332817;border-color:#ffc97844}
+.stage{background:#0b1726}
+.below{background:#0d1a29;border-top:1px solid #8feaff20}
+.modal{background:#020915dc;backdrop-filter:blur(12px)}
+.card{color:#e8f7ff;background:linear-gradient(145deg,#122438 0%,#0b1726 65%,#14273a 100%);border:1px solid #85eaff3b;box-shadow:0 28px 90px #000a,0 0 32px #19bce51a}
+.card p,.rule{color:#b5cbd8}
+.tag{color:#82e7f8}
+.button{color:#07131c;background:linear-gradient(135deg,#b5f7ff,#55d8f5);box-shadow:0 7px 22px #20bfe333,inset 0 1px #fff9}
+.button:hover{background:linear-gradient(135deg,#d1fbff,#6fe5ff 58%,#aec5ff)}
+.button.secondary{color:#d8f5ff;background:linear-gradient(135deg,#1d3d57,#152a40);border:1px solid #77dff455;box-shadow:0 6px 18px #0004,inset 0 1px #ffffff18}
+@media(max-width:620px){body{background:#07101b}.game{background:#0d1a29}}
+</style>
+</head>
+<body>
+<main class="game">
+<header class="top"><div><div class="brand">tankpool<span>24</span></div><div class="sub">Oprire pentru motorină · Trans-o-Flex</div></div><div class="stats"><div class="pill" id="timer">⏱ 0:30</div><div class="pill" id="fuel">Motorină: 0 L</div><div class="pill score" id="score">Puncte: 0</div></div></header>
+<section class="stage"><canvas id="scene" width="1200" height="600" aria-label="Trage pistolul de alimentare spre rezervorul camionului"></canvas><div class="modal" id="intro"><section class="card"><div class="tag">Mini-joc de 30 de secunde</div><h1>Alimentează camionul!</h1><p>Conectează pistolul la gura rezervorului, lângă ușa cabinei. Bogdan va ieși de după brad, va smulge furtunul și îl va arunca înapoi la pompă. Apoi conectează-l din nou!</p><div class="rule"><b>1</b><span>Trage pistolul de la pompă până la rezervor, lângă ușa cabinei.</span></div><div class="rule"><b>2</b><span>Cât timp pistolul este conectat, primești 1 litru și 2 puncte pe secundă.</span></div><div class="rule"><b>3</b><span>După ce Bogdan îl aruncă înapoi la pompă, conectează furtunul din nou.</span></div><button class="button" id="start">Pornește alimentarea</button></section></div><div class="modal" id="result" hidden><section class="card"><div class="tag">Alimentare încheiată</div><h1 id="resultTitle">Camionul e gata de drum!</h1><p id="resultText"></p><button class="button" id="again">Joacă din nou</button></section></div></section>
+<footer class="below"><p class="status" id="status" aria-live="polite">Așteptăm să înceapă alimentarea.</p><button class="button secondary" id="help">Cum se joacă</button></footer><div class="instructions">Trage furtunul cu degetul sau cu mouse-ul. După ce intervine Bogdan, du-l din nou de la pompă la rezervor.</div>
+</main>
+<script>
+(()=>{
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),timerEl=document.querySelector('#timer'),fuelEl=document.querySelector('#fuel'),scoreEl=document.querySelector('#score'),statusEl=document.querySelector('#status'),intro=document.querySelector('#intro'),result=document.querySelector('#result'),help=document.querySelector('#help'),embedded=new URLSearchParams(location.search).has('embedded');
+const truck=new Image();truck.src='assets/trans-o-flex-truck.png';const bogdan=new Image();bogdan.src='assets/courier-bogdan.png';
+const W=1200,H=600,NOZZLE_HOME={x:207,y:355},TANK={x:983,y:492},TREE={x:345,y:350};
+let running=false,started=false,ended=false,fuel=0,points=0,seconds=30,lastFrame=0,startedAt=0,lastFuelTick=0,fuelRemainderMs=0,nextBogdanAt=0,bogdanMode='hide',bogdanUntil=0,bogdanStartedAt=0,throwStartedAt=0,nozzle={...NOZZLE_HOME},dragging=false,connected=false,stolen=false,capOpen=false,raf=0;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function bogdanLaugh(){
+  if('speechSynthesis' in window && typeof SpeechSynthesisUtterance==='function'){
+    window.speechSynthesis.cancel();
+    const laugh=new SpeechSynthesisUtterance('Ha ha ha!');laugh.lang='en-US';laugh.pitch=1.55;laugh.rate=1.28;laugh.volume=.82;window.speechSynthesis.speak(laugh);return;
+  }
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;
+  if(!bogdanLaugh.context)bogdanLaugh.context=new AudioContextClass();const audio=bogdanLaugh.context;audio.resume().catch(()=>{});const start=audio.currentTime;
+  [0,.2,.43].forEach((delay,i)=>{const osc=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain(),at=start+delay;osc.type='triangle';osc.frequency.setValueAtTime(330-i*12,at);osc.frequency.exponentialRampToValueAtTime(180-i*8,at+.13);filter.type='lowpass';filter.frequency.value=1500;gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.075,at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+.16);osc.connect(filter);filter.connect(gain);gain.connect(audio.destination);osc.start(at);osc.stop(at+.17);});
+}
+function rounded(x,y,w,h,r,color,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+function line(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
+function drawStation(){
+// A covered Tankpool forecourt with depth, steel supports, lamps and a clear service bay.
+const g=ctx.createLinearGradient(0,90,0,460);g.addColorStop(0,'#edf2f2');g.addColorStop(.65,'#d9e2e3');g.addColorStop(1,'#aeb9bd');ctx.fillStyle=g;ctx.fillRect(0,0,W,460);
+ctx.fillStyle='#dbe4e5';ctx.fillRect(0,114,W,330);for(let x=20;x<W;x+=190){ctx.fillStyle='#c2ced0';ctx.fillRect(x,124,3,318);}
+// Canopy fascia and its red Tankpool stripe.
+ctx.fillStyle='#28343a';ctx.fillRect(0,0,W,82);ctx.fillStyle='#f5f7f7';ctx.fillRect(0,14,W,48);ctx.fillStyle='#e53533';ctx.fillRect(0,64,W,7);ctx.fillStyle='#353d42';ctx.font='italic 950 25px system-ui';ctx.textAlign='left';ctx.fillText('tankpool',34,49);ctx.fillStyle='#e53533';ctx.fillText('24',153,49);
+// Ceiling lights and canopy supports.
+for(const x of [330,590,850,1110]){rounded(x,18,116,8,4,'#fff','#c8d0d2');ctx.fillStyle='#fff9d9';ctx.shadowColor='#fff4c0';ctx.shadowBlur=18;ctx.fillRect(x+8,25,100,3);ctx.shadowBlur=0;}
+for(const x of [18,1168]){ctx.fillStyle='#56636a';ctx.fillRect(x,74,13,382);ctx.fillStyle='#8b989d';ctx.fillRect(x-4,74,21,12);}
+// Asphalt forecourt with subtle concrete joints and a service stopping line.
+const f=ctx.createLinearGradient(0,452,0,600);f.addColorStop(0,'#788389');f.addColorStop(.08,'#59646a');f.addColorStop(1,'#343c41');ctx.fillStyle=f;ctx.fillRect(0,452,W,148);ctx.fillStyle='#d5dadd';ctx.fillRect(0,452,W,5);ctx.fillStyle='#edf0e8';ctx.fillRect(18,475,210,4);ctx.fillRect(972,475,210,4);
+for(let x=80;x<W;x+=240){ctx.fillStyle='#ffffff0c';ctx.fillRect(x,500,1,100);}
+}
+function drawTree(){ctx.fillStyle='#24313b33';ctx.beginPath();ctx.ellipse(TREE.x,TREE.y+80,63,11,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#735238';ctx.fillRect(TREE.x-8,TREE.y+18,16,65);for(const [x,y,r] of [[0,0,47],[-27,28,33],[27,26,35],[0,48,31]]){ctx.beginPath();ctx.arc(TREE.x+x,TREE.y+y,r,0,Math.PI*2);ctx.fillStyle=y<10?'#2f6842':'#397c4a';ctx.fill();}for(let i=0;i<13;i++){const a=i*2.4,rad=13+(i*17%19);ctx.beginPath();ctx.arc(TREE.x+Math.cos(a)*rad,TREE.y+Math.sin(a)*rad,1.7,0,Math.PI*2);ctx.fillStyle='#f3c94f';ctx.fill();}}
+function drawPump(){// branded diesel island
+rounded(63,198,198,238,16,'#e53533','#bd2527');rounded(76,210,172,206,10,'#fff','#dfe4e8');ctx.fillStyle='#e53533';ctx.beginPath();ctx.arc(97,237,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='italic 950 19px system-ui';ctx.textAlign='center';ctx.fillText('T',97,244);ctx.textAlign='left';ctx.fillStyle='#333b42';ctx.font='italic 950 16px system-ui';ctx.fillText('tankpool',114,243);ctx.fillStyle='#e53533';ctx.fillText('24',183,243);ctx.textAlign='center';ctx.fillStyle='#687680';ctx.font='700 12px system-ui';ctx.fillText('DIESEL',162,268);rounded(107,281,110,51,8,'#243744','#162733');ctx.fillStyle='#94f2c6';ctx.font='900 23px ui-monospace,monospace';ctx.fillText(connected?'FUEL':'READY',162,314);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(132,359,11,0,Math.PI*2);ctx.fillStyle='#cdd5d9';ctx.fill();ctx.beginPath();ctx.arc(191,359,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3f4d56';ctx.font='700 10px system-ui';ctx.fillText('LKW DIESEL',162,399);ctx.fillStyle='#525e67';ctx.fillRect(103,434,118,12);ctx.fillStyle='#2f3c43';ctx.fillRect(117,446,14,26);ctx.fillRect(195,446,14,26);}
+function drawNozzle(now=performance.now()){// flexible rubber hose with gravity sag and a faint vibration
+const end=connected?TANK:nozzle,dx=end.x-245,dy=end.y-357,sag=clamp(Math.abs(dx)*.14,6,78)+Math.sin(now/210)*2.5;
+ctx.save();ctx.beginPath();ctx.moveTo(245,357);ctx.bezierCurveTo(245+dx*.24,357+sag,245+dx*.68,end.y+sag*.48,end.x,end.y);ctx.strokeStyle='#171d21';ctx.lineWidth=14;ctx.stroke();ctx.strokeStyle='#58636a';ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle='#aab2b6';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+const p=connected?{x:TANK.x-3,y:TANK.y+42}:nozzle;ctx.save();ctx.translate(p.x,p.y);if(connected)ctx.rotate(-.35);else if(!dragging)ctx.rotate(-.58);rounded(-12,-19,26,39,6,'#29353c','#11191e');ctx.fillStyle='#b6c0c5';ctx.beginPath();ctx.moveTo(-4,-17);ctx.lineTo(17,-38);ctx.lineTo(22,-34);ctx.lineTo(9,-10);ctx.closePath();ctx.fill();ctx.fillStyle='#e53533';ctx.fillRect(-10,5,20,5);ctx.restore();}
+function drawTruck(){if(truck.complete&&truck.naturalWidth)ctx.drawImage(truck,460,235,700,350);else {rounded(390,265,535,180,14,'#f8faf9','#8c969a');rounded(922,302,198,143,20,'#f8faf9','#8c969a');}
+// The filler flap sits low on the cab side beside the front door, close to the driver's step.
+ctx.save();ctx.translate(TANK.x,TANK.y);
+ctx.fillStyle='#10171b99';ctx.beginPath();ctx.ellipse(0,10,28,13,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#343d42';ctx.beginPath();ctx.arc(0,0,20,0,Math.PI*2);ctx.fill();
+ctx.fillStyle=connected?'#16864c':'#11191d';ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle='#c9d0d2';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,18,0,Math.PI*2);ctx.stroke();
+if(capOpen){ctx.strokeStyle='#737e84';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-12,-12);ctx.lineTo(-24,-24);ctx.stroke();ctx.save();ctx.translate(-24,-25);ctx.rotate(-.58);rounded(-13,-18,26,34,6,'#dce1e2','#68747a');ctx.restore();}
+else{ctx.save();ctx.translate(0,-1);ctx.rotate(-.22);rounded(-12,-11,24,22,6,'#aeb8bc','#5f6b71');ctx.restore();}
+if(connected){ctx.beginPath();ctx.arc(0,0,30,0,Math.PI*2);ctx.strokeStyle='#33cf84aa';ctx.lineWidth=5;ctx.stroke();}
+ctx.restore();if(dragging&&!connected){ctx.beginPath();ctx.arc(TANK.x,TANK.y,132,0,Math.PI*2);ctx.strokeStyle='#24a96b99';ctx.lineWidth=3;ctx.setLineDash([8,8]);ctx.stroke();ctx.setLineDash([]);}}
+function drawBogdan(now){if(bogdanMode==='hide')return;const approach=clamp((now-bogdanStartedAt)/900,0,1);let x;if(bogdanMode==='approach')x=TREE.x+28+(TANK.x+88-(TREE.x+28))*approach;else if(bogdanMode==='retreat')x=TANK.x+88+(TREE.x+28-(TANK.x+88))*clamp((now-bogdanStartedAt)/700,0,1);else x=TANK.x+38;
+// Keep Bogdan's shoes planted on the forecourt; only his running stride bobs.
+const stride=Math.sin(now/62),w=118,h=178,groundY=568,y=groundY-h+Math.abs(stride)*2;ctx.save();ctx.translate(x,groundY);ctx.rotate(bogdanMode==='approach'?.13:bogdanMode==='retreat'?-.15:bogdanMode==='throw'?Math.sin(now/48)*.13:0);if(bogdan.complete&&bogdan.naturalWidth){ctx.globalAlpha=.98;ctx.drawImage(bogdan,-w/2,-h,w,h);}else{ctx.fillStyle='#ef6c00';ctx.fillRect(-20,-h+38,42,82);ctx.beginPath();ctx.arc(0,-h+20,19,0,Math.PI*2);ctx.fillStyle='#bb7953';ctx.fill();}ctx.restore();if(bogdanMode==='approach'||bogdanMode==='throw'){rounded(x-76,y-34,152,35,12,'#fff','#e53533');ctx.fillStyle='#8d2525';ctx.font='900 15px system-ui';ctx.textAlign='center';ctx.fillText(bogdanMode==='approach'?'HA-HA!':'ÎNAPOI!',x,y-11);}}
+function drawScene(now=performance.now()){ctx.clearRect(0,0,W,H);drawStation();drawPump();drawTree();drawTruck();drawBogdan(now);drawNozzle(now);
+if(connected&&running){ctx.fillStyle='#e7fbf0';rounded(772,63,247,53,18,'#effbf4','#8dd3aa');ctx.fillStyle='#168447';ctx.font='850 18px system-ui';ctx.textAlign='center';ctx.fillText('ALIMENTARE',895,96);}
+if(started&&!ended&&!running){ctx.fillStyle='#fff';ctx.font='700 17px system-ui';ctx.textAlign='center';ctx.fillText('Trage pistolul înapoi la rezervor',690,75);}}
+function updateStats(){timerEl.textContent=`⏱ 0:${String(seconds).padStart(2,'0')}`;fuelEl.textContent=`Motorină: ${fuel} L`;scoreEl.textContent=`Puncte: ${points}`;}
+function setStatus(t){statusEl.textContent=t;}
+function endGame(){if(ended)return;ended=true;running=false;connected=false;capOpen=false;bogdanMode='hide';nozzle={...NOZZLE_HOME};help.hidden=false;cancelAnimationFrame(raf);document.querySelector('#resultTitle').textContent=fuel>=20?'Rezervor alimentat!':'Timpul a expirat';document.querySelector('#resultText').textContent=`Ai alimentat ${fuel} L și ai primit ${points} puncte. ${stolen?'Bogdan a reușit să smulgă furtunul.':'Bogdan nu a reușit să oprească alimentarea.'}`;result.hidden=false;drawScene();if(embedded){document.querySelector('#again').textContent='Continuă traseul';document.querySelector('#again').addEventListener('click',()=>parent.postMessage({type:'tankpool-refuel-complete',points,fuel},'*'),{once:true});parent.postMessage({type:'tankpool-refuel-complete',points,fuel},'*');}}
+function frame(now){if(!running)return;lastFrame=now;const elapsed=now-startedAt;const nextSeconds=Math.max(0,30-Math.floor(elapsed/1000));if(nextSeconds!==seconds){seconds=nextSeconds;updateStats();}if(connected){fuelRemainderMs+=Math.max(0,now-lastFuelTick);while(fuelRemainderMs>=1000){fuelRemainderMs-=1000;fuel++;points+=2;setStatus('Alimentare în curs: +1 L și +2 puncte pe secundă. Fii atent la Bogdan!');updateStats();}}lastFuelTick=now;if(elapsed>=30000){endGame();return;}
+if(connected&&bogdanMode==='hide'&&now>=nextBogdanAt){bogdanMode='approach';bogdanStartedAt=now;bogdanUntil=now+900;bogdanLaugh();setStatus('Bogdan aleargă spre camion — ha-ha! Apără furtunul!');}
+else if(bogdanMode==='approach'&&now>=bogdanUntil){stolen=true;connected=false;bogdanMode='throw';throwStartedAt=now;bogdanUntil=now+900;nozzle={...TANK};setStatus('Bogdan a smuls furtunul — îl aruncă înapoi la pompă!');}
+else if(bogdanMode==='throw'){const t=clamp((now-throwStartedAt)/900,0,1),flight=clamp(t/.72,0,1),bounce=clamp((t-.72)/.28,0,1);nozzle={x:TANK.x+(NOZZLE_HOME.x-TANK.x)*flight,y:TANK.y+(NOZZLE_HOME.y-TANK.y)*flight-138*Math.sin(Math.PI*flight)-(t>.72?24*Math.abs(Math.sin(bounce*Math.PI*2))*(1-bounce):0)};if(t>=1){nozzle={...NOZZLE_HOME};stolen=false;capOpen=false;bogdanMode='retreat';bogdanStartedAt=now;bogdanUntil=now+720;setStatus('Bogdan a aruncat furtunul înapoi la pompă — conectează-l din nou!');}}
+else if(bogdanMode==='retreat'&&now>=bogdanUntil){bogdanMode='hide';nextBogdanAt=now+1500+Math.random()*1000;}
+drawScene(now);raf=requestAnimationFrame(frame);}
+function start(){if(running)return;intro.hidden=true;result.hidden=true;help.hidden=true;running=true;started=true;ended=false;fuel=0;points=0;seconds=30;connected=false;stolen=false;capOpen=false;fuelRemainderMs=0;startedAt=lastFrame=lastFuelTick=performance.now();nozzle={...NOZZLE_HOME};bogdanMode='hide';nextBogdanAt=Infinity;setStatus('Trage pistolul spre clapeta de lângă ușa cabinei.');updateStats();drawScene(lastFrame);raf=requestAnimationFrame(frame);}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+canvas.addEventListener('pointerdown',e=>{if(!running||bogdanMode==='throw')return;const p=point(e);if(connected)return;if(Math.hypot(p.x-nozzle.x,p.y-nozzle.y)<48||Math.hypot(p.x-NOZZLE_HOME.x,p.y-NOZZLE_HOME.y)<60){dragging=true;canvas.setPointerCapture(e.pointerId);nozzle=p;drawScene();}});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;nozzle=point(e);drawScene();});
+canvas.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const p=point(e);if(Math.hypot(p.x-TANK.x,p.y-TANK.y)<132){connected=true;stolen=false;capOpen=true;nozzle={...TANK};lastFuelTick=performance.now();bogdanMode='hide';nextBogdanAt=lastFuelTick+2200+Math.random()*1000;setStatus('Ai nimerit rezervorul! Clapeta s-a deschis, primești motorină și puncte.');}else{nozzle=p;capOpen=stolen;setStatus(stolen?'Nu aici! Mută pistolul în deschiderea neagră a rezervorului.':'Apropie pistolul de clapeta rotundă de lângă ușa cabinei — se va deschide.');}drawScene();});
+canvas.addEventListener('pointercancel',()=>{dragging=false;drawScene();});document.querySelector('#start').addEventListener('click',start);document.querySelector('#again').addEventListener('click',start);document.querySelector('#help').addEventListener('click',()=>{if(!running)intro.hidden=false;});truck.onload=()=>drawScene();bogdan.onload=()=>drawScene();drawScene();updateStats();
+})();
+</script>
+</body>
+</html>
